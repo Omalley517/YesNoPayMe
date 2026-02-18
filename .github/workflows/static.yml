@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Not Extortion</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0c0c0c;
+            color: #ffffff;
+            font-family: 'VT323', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            border: 2px solid #555;
+            height: 60px;
+            margin-bottom: 40px;
+        }
+
+        .counter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .btn-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #amount {
+            font-size: 3.5rem;
+            font-weight: bold;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #555;
+        }
+
+        .pay-button {
+            background-color: #888;
+            color: black;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'VT323', monospace;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #444;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .pay-button:active {
+            box-shadow: 2px 2px 0px #444;
+            transform: translate(2px, 2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome. Hit the +<br>sign to begin...</h1>
+
+        <div class="input-box"></div>
+
+        <div class="counter-row">
+            <button class="btn-circle" onclick="updateAmount(-1)">-</button>
+            <div id="amount">$0.00</div>
+            <button class="btn-circle" onclick="updateAmount(1)">+</button>
+        </div>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="acknowledge">
+            <label for="acknowledge">I acknowledge that this is not extortion.</label>
+        </div>
+
+        <a href="https://cash.app/$YourCashtag" target="_blank" class="pay-button">
+            EXTORT ME >
+        </a>
+    </div>
+
+    <script>
+        let currentAmount = 0;
+        const amountDisplay = document.getElementById('amount');
+
+        function updateAmount(change) {
+            currentAmount += change;
+            if (currentAmount < 0) currentAmount = 0;
+            amountDisplay.innerText = `$${currentAmount.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
